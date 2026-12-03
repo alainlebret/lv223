@@ -1,6 +1,8 @@
 <!-- LV-223 (Colonization) multi-agent simulation Copyright (c) 2019–2026 Alain Lebret (ENSICAEN) SPDX-License-Identifier: MIT -->
 # LV-223 – Planet simulation and robot colony project
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24785283.svg)](https://doi.org/10.5281/zenodo.24785283)
+
 The planet simulation project is an educational framework designed to explore simple artificial intelligence strategies within a dynamic planetary ecosystem. It consists of three modules:
 
 - `planet`: a Java-based simulation server for the planetary environment.
