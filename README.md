@@ -124,8 +124,9 @@ For in-depth technical details, check the architecture guide:
 [English version](doc/guide-en.md) or [French version](doc/guide-fr.md).
 
 The messages between the planet server, the colony and the GUI (connections,
-framing, requests, responses, turn cycle) are specified in
-[The network protocol of the planet server](doc/protocol-en.md).
+framing, requests, responses, turn cycle) are specified in the network
+protocol document: [English version](doc/protocol-en.md) or
+[French version](doc/protocol-fr.md).
 
 You can also find additional setup and debugging steps inside each subdirectory’s
 `README.md`.
