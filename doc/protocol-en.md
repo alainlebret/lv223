@@ -19,7 +19,8 @@ classes of the colony that build these messages are described in
 [Communication flow in the colony module](detailed-communication-flow-en.md).
 
 Each rule cites the code it comes from. The examples of sections 2.3 to 2.5
-were checked against the running server. The section
+were checked against the running server. `scripts/protocol_smoke_test.py` checks the main
+ones automatically, in the CI of the repository. The section
 [Known issues](#8-known-issues) lists the behaviours that are probably not
 intended; they are described as they are, not as they should be.
 

@@ -1,0 +1,56 @@
+# LV-223 (Colonization) multi-agent simulation
+#
+# Copyright (c) 2019–2026 Alain Lebret (ENSICAEN)
+#
+# SPDX-License-Identifier: MIT
+#
+# Continuous integration: from a fresh clone and an empty Maven cache, build
+# the planet server and the colony and run their tests (mvn verify), then
+# start the server and check its network protocol (scripts/
+# protocol_smoke_test.py, see doc/protocol-en.md). On Linux, also the student
+# path (scripts/compile.py) and the syntax of the Python GUI.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Java ${{ matrix.java }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        java: ["21"]
+        include:
+          - { os: ubuntu-latest, java: "11" }   # the minimum of the README
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Build and test (mvn verify)
+        run: mvn -B -ntp verify
+      - name: Network protocol
+        run: python scripts/protocol_smoke_test.py
+      - name: Student build script (scripts/compile.py)
+        if: runner.os == 'Linux'
+        run: python scripts/compile.py
+      - name: Syntax of the Python GUI
+        if: runner.os == 'Linux'
+        run: python -m py_compile planet-gui/src/planet_gui.py
