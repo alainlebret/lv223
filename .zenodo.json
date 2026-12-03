@@ -1,0 +1,10 @@
+{
+  "title": "LV-223: a planet simulation and a robot colony for teaching multi-agent artificial intelligence",
+  "upload_type": "software",
+  "description": "<p>An educational framework for exploring simple artificial intelligence strategies in a dynamic planetary ecosystem. A Java server simulates the planet (seasons, metamorphoses driven by fuzzy logic, health of the planet); a Java colony of robots (cartographers, miners, farmers, harvesters, pipeliners) explores and exploits it through a JSON protocol over TCP; a Python interface shows the simulation in real time. Used in the artificial intelligence course of ENSICAEN since 2020.</p><p>The code is under the MIT licence; the project statement and pedagogical materials are under the educational licence of LICENSE-EDUCATION.md. Contributors are listed in the README.</p>",
+  "creators": [
+    {"name": "Lebret, Alain", "orcid": "0000-0002-3566-2261", "affiliation": "ENSICAEN"}
+  ],
+  "license": "mit",
+  "keywords": ["multi-agent systems", "artificial intelligence", "simulation", "fuzzy logic", "teaching", "Java"]
+}

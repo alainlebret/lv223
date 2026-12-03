@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use LV-223 in your teaching or research, please cite it as below."
+type: software
+title: "LV-223: a planet simulation and a robot colony for teaching multi-agent artificial intelligence"
+abstract: >-
+  An educational framework for exploring simple artificial intelligence
+  strategies in a dynamic planetary ecosystem. A Java server simulates the
+  planet (seasons, metamorphoses driven by fuzzy logic, health of the planet);
+  a Java colony of robots (cartographers, miners, farmers, harvesters,
+  pipeliners) explores and exploits it through a JSON protocol over TCP; a
+  Python interface shows the simulation in real time. Used in the artificial
+  intelligence course of ENSICAEN since 2020.
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/alainlebret/lv223"
+keywords:
+  - multi-agent systems
+  - artificial intelligence
+  - simulation
+  - fuzzy logic
+  - teaching
+  - Java
+authors:
+  - family-names: Lebret
+    given-names: Alain
+    orcid: "https://orcid.org/0000-0002-3566-2261"
+    affiliation: ENSICAEN
