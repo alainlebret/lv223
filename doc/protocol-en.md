@@ -18,7 +18,8 @@ It describes the wire: connections, framing, messages and the turn cycle. The
 classes of the colony that build these messages are described in
 [Communication flow in the colony module](detailed-communication-flow-en.md).
 
-Each rule cites the code it comes from. The section
+Each rule cites the code it comes from. The examples of sections 2.3 to 2.5
+were checked against the running server. The section
 [Known issues](#8-known-issues) lists the behaviours that are probably not
 intended; they are described as they are, not as they should be.
 
@@ -96,7 +97,7 @@ Every action receives a response of this form (`ActionResponse`):
 {
   "status": "success",
   "action": "scan",
-  "message": null,
+  "message": "",
   "affectedRobots": [
     { "id": "cartographer-1", "type": "Cartographer", "injury": 0 }
   ],
@@ -111,7 +112,7 @@ Every action receives a response of this form (`ActionResponse`):
 |---|---|
 | `status` | `success` or `error` |
 | `action` | the action of the request |
-| `message` | `null` on success; on error, the reason (section 2.5) |
+| `message` | empty (`""`) on success; on error, the reason (section 2.5) |
 | `affectedRobots` | robots affected by the action: `id`, `type`, `injury` (0 to 10) |
 | `detectedCells` | cells seen by a `scan`; empty for the other actions |
 

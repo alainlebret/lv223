@@ -8,6 +8,16 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
     <artifactId>colony</artifactId>
+    <!-- The jFuzzyLogic jar is in the lib-local/ repository at the root of the
+         project. The parent declares it with ${project.basedir}, which is the
+         directory of each module: the module declares it again, with the same
+         id, so that the path is right when Maven runs from here. -->
+    <repositories>
+        <repository>
+            <id>project-local-repo</id>
+            <url>file://${project.basedir}/../lib-local</url>
+        </repository>
+    </repositories>
     <name>Colony System Agent</name>
     <!-- Module specific dependencies, properties, etc. -->
 </project>

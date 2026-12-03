@@ -29,37 +29,13 @@ def mvn(command, cwd):
         repo_option = f'-Dmaven.repo.local="{MAVEN_REPO_OVERRIDE}" '
     run_command(f"mvn {repo_option}{command}", cwd=cwd)
 
-def artifact_exists(group_id, artifact_id, version):
-    """Return True if artifact jar is already present in the selected Maven repo."""
-    repo_root = MAVEN_REPO_OVERRIDE or os.path.expanduser("~/.m2/repository")
-    rel_path = os.path.join(
-        group_id.replace(".", "/"),
-        artifact_id,
-        version,
-        f"{artifact_id}-{version}.jar",
-    )
-    return os.path.isfile(os.path.join(repo_root, rel_path))
-
 def compile_planet():
     print("Compiling the planet server...")
     planet_dir = os.path.join(PROJECT_ROOT, "planet")
 
-    mvn("clean", cwd=planet_dir)
-    if not artifact_exists("net.sf.jfuzzylogic", "jfuzzylogic", "2.1"):
-        mvn(
-            "install:install-file -Dfile=lib/jFuzzyLogic.jar "
-            "-DgroupId=net.sf.jfuzzylogic -DartifactId=jfuzzylogic "
-            "-Dversion=2.1 -Dpackaging=jar",
-            cwd=planet_dir,
-        )
-    if not artifact_exists("com.beust", "jcommander", "1.82"):
-        mvn(
-            "install:install-file -Dfile=lib/jcommander-1.82.jar "
-            "-DgroupId=com.beust -DartifactId=jcommander "
-            "-Dversion=1.82 -Dpackaging=jar",
-            cwd=planet_dir,
-        )
-    mvn("-DskipTests package", cwd=planet_dir)
+    # jFuzzyLogic comes from the lib-local/ repository of the project, the
+    # other dependencies from Maven Central: nothing to install by hand.
+    mvn("clean -DskipTests package", cwd=planet_dir)
 
 def compile_colony():
     print("Compiling the colony client...")
